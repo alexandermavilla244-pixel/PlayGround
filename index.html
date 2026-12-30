@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wonderland — Park Manager</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Trebuchet MS,Arial,sans-serif;background:#87ceeb;color:#17233a;touch-action:none}
+#game{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(#79cafa 0 58%,#69a94d 58%)}
+#world{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:center}
+.sky{position:absolute;inset:0 0 42%;background:linear-gradient(#55bdf0,#bce8ff)}
+.sun{position:absolute;width:70px;height:70px;border-radius:50%;right:8%;top:7%;background:#fff7a8;box-shadow:0 0 28px #fff7a8}
+.cloud{position:absolute;width:90px;height:25px;border-radius:30px;background:rgba(255,255,255,.9)}.cloud:before,.cloud:after{content:"";position:absolute;border-radius:50%;background:white}.cloud:before{width:38px;height:38px;left:13px;bottom:5px}.cloud:after{width:48px;height:48px;right:10px;bottom:4px}
+#park{position:absolute;inset:0}
+.ground{position:absolute;left:-5%;top:49%;width:110%;height:51%;background:repeating-linear-gradient(90deg,#66ad52 0 48px,#71b65a 48px 96px)}
+.path{position:absolute;left:18%;top:58%;width:65%;height:25%;border-radius:50%;background:#dcbf87;transform:rotate(-4deg);box-shadow:0 5px 0 #b99d69}.path:before{content:"";position:absolute;left:-25%;top:-55%;width:60%;height:72%;border-radius:50%;background:#dcbf87}
+.hill{position:absolute;bottom:34%;width:220px;height:110px;border-radius:50% 50% 0 0;background:#6da34d}.hill.h1{left:-30px}.hill.h2{right:-50px;width:280px;height:130px}
+.rides{position:absolute;inset:0}.ride{position:absolute;width:150px;height:150px;cursor:pointer;filter:drop-shadow(0 5px 3px rgba(0,0,0,.2))}.ride .label{position:absolute;left:50%;bottom:-28px;transform:translateX(-50%);white-space:nowrap;padding:5px 9px;border-radius:12px;background:white;color:#26344b;font-weight:bold;font-size:12px;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.coaster{left:46%;top:20%}.leviathan{position:absolute;left:7%;top:62%;width:130px;height:38px;border:10px solid #4b84c4;border-bottom:0;border-radius:70% 70% 0 0;transform:rotate(-8deg)}.leviathan:before{content:"";position:absolute;width:145px;height:8px;background:#263c68;left:-18px;top:27px;transform:rotate(6deg)}.train{position:absolute;width:50px;height:17px;left:47px;top:19px;border-radius:5px;background:#fff;color:#e44d4d;border-bottom:5px solid #e44d4d;animation:train 4s ease-in-out infinite}@keyframes train{50%{transform:translate(27px,-12px)}}
+.ferris{left:68%;top:34%;width:128px;height:128px;border:8px solid #ef4f56;border-radius:50%}.ferris:before,.ferris:after{content:"";position:absolute;left:55px;top:-2px;width:6px;height:112px;background:#fff;transform-origin:center}.ferris:before{transform:rotate(60deg)}.ferris:after{transform:rotate(-60deg)}.ferrisbase{position:absolute;width:9px;height:75px;background:#d9ecf4;left:61px;top:117px}.ferrisbase:after{content:"";position:absolute;width:70px;height:9px;left:-30px;bottom:0;background:#d9ecf4}.wheelhub{position:absolute;width:18px;height:18px;border-radius:50%;background:#ffd83d;left:46px;top:46px}
+.drop{left:26%;top:33%}.tower{position:absolute;left:52px;top:0;width:30px;height:125px;background:repeating-linear-gradient(90deg,#d8e8ee 0 7px,#5f7a8d 7px 10px);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}.dropcar{position:absolute;left:42px;top:20px;width:50px;height:26px;border-radius:8px;background:#f1c40f;border:4px solid #d84c4c;animation:drop 3s ease-in-out infinite}@keyframes drop{50%{transform:translateY(75px)}}
+.water{left:78%;top:64%}.pool{position:absolute;left:0;top:75px;width:145px;height:45px;border-radius:50%;background:#45aeda;border:7px solid #e3d8b4}.slide{position:absolute;left:38px;top:20px;width:65px;height:70px;border:10px solid #f8f8ff;border-top:0;border-radius:0 0 50% 50%;transform:rotate(-20deg)}
+.trees{position:absolute;inset:0}.tree{position:absolute;width:18px;height:55px;background:#7b5131}.tree:before{content:"";position:absolute;width:62px;height:62px;border-radius:50%;background:#397f3e;left:-22px;top:-40px;box-shadow:8px 15px 0 #4a9147}
+.guest{position:absolute;width:14px;height:28px;border-radius:7px 7px 3px 3px;background:#ed6a5a;box-shadow:0 16px 0 -4px #26364b}.guest:before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#d39a72;left:1px;top:-9px}.guest:nth-child(2n){background:#407ec9}.guest:nth-child(3n){background:#f1c40f}
+
+header{position:absolute;z-index:20;top:0;left:0;right:0;height:74px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(20,43,77,.92),rgba(20,43,77,.72));color:white;border-bottom:3px solid rgba(255,255,255,.25)}
+.brand{display:flex;align-items:center;gap:10px}.brandmark{width:48px;height:48px;border-radius:50%;background:#ef3f46;border:4px solid #fff;display:grid;place-items:center;font-weight:900;font-size:20px}.brandtext strong{display:block;font-size:20px}.brandtext span{font-size:11px;letter-spacing:1.5px;color:#ffd85a}.stats{display:flex;gap:8px}.stat{min-width:92px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);text-align:center}.stat b{display:block;color:#ffd85a;font-size:18px}.stat span{font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.panel{position:absolute;z-index:25;left:14px;top:88px;width:230px;padding:12px;border-radius:16px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(25,50,70,.24)}.panel h3{margin:0 0 8px}.panel p{margin:5px 0;font-size:12px}.progress{height:8px;border-radius:6px;background:#dde5ea;overflow:hidden}.progress i{display:block;height:100%;width:80%;background:#58b96b}.tasks{margin-top:9px;display:grid;gap:6px}.task{padding:7px;border-radius:8px;background:#eef3f5;font-size:12px}.task.done{text-decoration:line-through;color:#73808b}
+.bottom{position:absolute;z-index:30;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;padding:8px;border-radius:18px;background:rgba(24,42,66,.9);box-shadow:0 8px 20px rgba(0,0,0,.2)}button{border:0;border-radius:12px;padding:11px 14px;background:#fff;color:#26344b;font-weight:bold;cursor:pointer}button.primary{background:#ffd64d}button.active{background:#55b96b;color:white}
+.toast{position:absolute;z-index:40;left:50%;top:84px;transform:translate(-50%, -20px);padding:10px 16px;border-radius:20px;background:#26344b;color:white;opacity:0;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+#modal{display:none;position:absolute;z-index:50;inset:0;background:rgba(20,35,55,.62);align-items:center;justify-content:center}.card{width:min(420px,calc(100% - 30px));border-radius:22px;background:white;padding:22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}.card h2{margin:4px}.rideemoji{font-size:64px}.card .reward{color:#398d4b;font-weight:bold}
+@media(max-width:700px){header{height:62px;padding:7px 8px}.brandtext strong{font-size:14px}.brandmark{width:40px;height:40px}.stats{gap:3px}.stat{min-width:58px;padding:5px}.stat b{font-size:14px}.stat span{font-size:8px}.panel{top:70px;width:190px;transform:scale(.82);transform-origin:top left}.bottom{bottom:8px}.bottom button{padding:9px 10px;font-size:12px}.ride{transform:scale(.72);transform-origin:top left}.ferris{transform:scale(.72)}.coaster{left:43%;top:25%}.drop{left:20%;top:36%}.ferris{left:66%;top:38%}}
+</style>
+</head><body>
+<div id="game">
+<div id="world"><div class="sky"><div class="sun"></div><div class="cloud" style="left:12%;top:13%"></div><div class="cloud" style="left:62%;top:18%;transform:scale(.7)"></div></div>
+<div id="park"><div class="ground"></div><div class="hill h1"></div><div class="hill h2"></div><div class="path"></div>
+<div class="rides">
+<div class="ride coaster" data-ride="Leviathan" data-price="140"><div class="leviathan"><div class="train"></div></div><div class="label">LEVIATHAN</div></div>
+<div class="ride ferris" data-ride="Wonder Wheel" data-price="90"><div class="wheelhub"></div><div class="ferrisbase"></div><div class="label">WONDER WHEEL</div></div>
+<div class="ride drop" data-ride="Sky Scream" data-price="110"><div class="tower"></div><div class="dropcar"></div><div class="label">SKY SCREAM</div></div>
+<div class="ride water" data-ride="Splash Works" data-price="75"><div class="slide"></div><div class="pool"></div><div class="label">SPLASH WORKS</div></div>
+</div>
+<div class="trees"><div class="tree" style="left:8%;top:66%"></div><div class="tree" style="left:21%;top:54%"></div><div class="tree" style="left:58%;top:54%"></div><div class="tree" style="left:92%;top:67%"></div><div class="tree" style="left:65%;top:79%"></div></div>
+<div id="guests"></div></div></div>
+<header><div class="brand"><div class="brandmark">CW</div><div class="brandtext"><strong>Wonderland</strong><span>PARK MANAGER</span></div></div><div class="stats"><div class="stat"><b id="money">$2,450</b><span>Funds</span></div><div class="stat"><b id="guestsStat">0</b><span>Guests</span></div><div class="stat"><b id="score">⭐ 120</b><span>Stars</span></div></div></header>
+<aside class="panel"><h3>Today's Goal</h3><p id="goalText">Reach 25 happy guests</p><div class="progress"><i id="goalBar"></i></div><div class="tasks"><div class="task" id="taskRide">◎ Open 3 rides</div><div class="task" id="taskGuest">◎ Welcome 25 guests</div><div class="task" id="taskHappy">◎ Keep happiness high</div></div></aside>
+<div class="bottom"><button id="buildBtn" class="primary">＋ BUILD</button><button id="rideBtn">🎡 RIDE</button><button id="staffBtn">👤 STAFF</button><button id="mapBtn">🗺️ MAP</button></div>
+<div class="toast" id="toast">Park updated!</div>
+<div id="modal"><div class="card"><div class="rideemoji" id="rideEmoji">🎢</div><h2 id="modalTitle">Leviathan</h2><p id="modalText">A thrilling day for every guest!</p><div class="reward" id="modalReward">+25 guests · +$140</div><button id="rideNow">LET'S RIDE!</button></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s), guestBox=$('#guests');let money=2450,guests=0,stars=120,rideCount=0,happiness=80,activeRide=null;
+const positions=[[35,68],[44,72],[54,63],[61,70],[73,72],[82,67],[29,78],[48,82],[56,76],[68,77],[40,61],[17,69],[23,61],[86,58],[79,80],[64,58],[52,68],[38,76],[31,56],[70,62],[75,55],[57,84],[45,57],[12,74],[88,72],[50,75],[63,65],[34,82],[27,72],[91,64],[19,82],[69,85],[60,59],[42,88],[77,68],[33,67],[55,88],[24,58],[84,80],[72,71],[8,67],[62,80],[48,63],[38,52],[81,61],[15,58],[53,72],[92,78],[67,55],[44,79]];
+function addGuest(){if(guests>=50)return;const g=document.createElement('div');g.className='guest';g.style.left=positions[guests][0]+'%';g.style.top=positions[guests][1]+'%';g.style.animation=`bob ${1+Math.random()}s ease-in-out infinite`;guestBox.appendChild(g);guests++;update();}
+function update(){ $('#money').textContent='$'+money.toLocaleString();$('#guestsStat').textContent=guests;$('#score').textContent='⭐ '+stars;$('#goalBar').style.width=Math.min(100,guests*4)+'%';if(rideCount>=3)$('#taskRide').className='task done';if(guests>=25)$('#taskGuest').className='task done';if(happiness>=75)$('#taskHappy').className='task done'; }
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1400)}
+let opened=setInterval(()=>{if(guests<24){addGuest();money+=18;update()}else clearInterval(opened)},350);
+$('#rideBtn').onclick=()=>toast('Select a ride to open it!');
+$('#buildBtn').onclick=()=>toast('The park is ready — ride upgrades unlocked!');
+$('#staffBtn').onclick=()=>{if(money>=200){money-=200;happiness=100;stars+=15;toast('Staff hired! Happiness restored');update()}else toast('Need $200 for staff')};
+$('#mapBtn').onclick=()=>toast('Map: 4 attractions are open');
+document.querySelectorAll('.ride').forEach(r=>r.onclick=()=>{activeRide=r.dataset.ride;const price=+r.dataset.price;$('#modalTitle').textContent=activeRide;$('#modalReward').textContent=`+25 guests · +$${price}`;$('#modalText').textContent=['Fast drops and big smiles!','A classic view from above!','Canada’s legendary thrills!','Cool fun for the whole family!'][Array.from(document.querySelectorAll('.ride')).indexOf(r)];$('#rideEmoji').textContent=['🎢','🎡','⬆️','💦'][Array.from(document.querySelectorAll('.ride')).indexOf(r)];$('#modal').style.display='flex'});
+$('#rideNow').onclick=()=>{const r=Array.from(document.querySelectorAll('.ride')).find(x=>x.dataset.ride===activeRide);const price=+r.dataset.price;for(let i=0;i<3;i++)setTimeout(addGuest,i*120);money+=price;stars+=20;rideCount++;happiness=Math.min(100,happiness+5);$('#modal').style.display='none';toast(activeRide+' is running!');update()};
+$('#modal').onclick=e=>{if(e.target.id==='modal')e.target.style.display='none'};
+update();
+</script></body></html>
